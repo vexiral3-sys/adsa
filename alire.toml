@@ -1,0 +1,19 @@
+name = "adsa"
+description = "Discord API library for Discord"
+version = "0.1.0-dev"
+
+authors = ["Vexiral"]
+maintainers = ["Vexiral <vexiral3@gmail.com>"]
+maintainers-logins = ["vexiral3-sys"]
+licenses = "MIT"
+website = ""
+tags = ["discord", "bot", "api", "websocket"]
+
+[build-switches]
+"*".ada_version = "Ada2022"
+
+[[depends-on]]
+gnatcoll = "^26.0.0"
+
+[[depends-on]]
+aws = "^21.0.0"

@@ -1,0 +1,17 @@
+/obj/
+/lib/
+/alire/
+/config/
+
+.env
+*.token
+
+*.gcda
+*.gcno
+*.gcov
+
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+examples/

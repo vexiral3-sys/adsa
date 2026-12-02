@@ -1,6 +1,6 @@
 name = "adsa"
 description = "Discord API library for Discord"
-version = "0.1.0-dev"
+version = "0.1.0"
 
 authors = ["Vexiral"]
 maintainers = ["Vexiral <vexiral3@gmail.com>"]

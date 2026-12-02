@@ -6,9 +6,9 @@ package Adsa.REST is
 
    Default_API_Base : constant String := "https://discord.com/api/v10";
 
-   -- https://docs.discord.com/developers/reference#user-agent
+   --  https://docs.discord.com/developers/reference#user-agent
    Default_User_Agent : constant String :=
-     "DiscordBot (https://github.com/vexiral3-sys/adsa,"
+     "DiscordBot (https://github.com/vexiral3-sys/adsa, "
      & Adsa_Config.Crate_Version
      & ")";
 
@@ -19,10 +19,10 @@ package Adsa.REST is
       API_Base   : String := Default_API_Base;
       User_Agent : String := Default_User_Agent) return Client;
 
-   -- POST /channels/{channel.id}/messages
-   -- Raises Discord_Error if Discord returns an error
+   --  POST /channels/{channel.id}/messages
+   --  Raises Discord_Error if Discord returns an error
    procedure Create_Message
-     (Self : Client; Channel : Snowflake; Content : String);
+     (Self : Client; Channel : Types.Snowflake; Content : String);
 
 private
    use Ada.Strings.Unbounded;

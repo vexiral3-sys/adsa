@@ -26,6 +26,9 @@ package body Adsa.REST is
       elsif Exists ("/etc/ssl/ca-bundle.pem") then
          --  openSUSE
          return "/etc/ssl/ca-bundle.pem";
+      elsif Exists ("/etc/ssl/cert.pem") then
+         -- macOS, FreeBSD, Alpine
+         return "/etc/ssl/cert.pem";
       else
          return "";
       end if;

@@ -1,10 +1,35 @@
+with Ada.Directories;
+with Ada.Environment_Variables;
+
 with AWS.Client;
+with AWS.Default;
 with AWS.Headers;
 with AWS.Messages;
+with AWS.Net.SSL;
 with AWS.Response;
+
 with GNATCOLL.JSON;
 
 package body Adsa.REST is
+
+   function Find_CA_Bundle return String is
+      use Ada.Directories;
+   begin
+      if Ada.Environment_Variables.Exists ("SSL_CERT_FILE") then
+         return Ada.Environment_Variables.Value ("SSL_CERT_FILE");
+      elsif Exists ("/etc/ssl/certs/ca-certificates.crt") then
+         --  Debian, Ubuntu, Arch
+         return "/etc/ssl/certs/ca-certificates.crt";
+      elsif Exists ("/etc/pki/tls/certs/ca-bundle.crt") then
+         --  Fedora, RHEL
+         return "/etc/pki/tls/certs/ca-bundle.crt";
+      elsif Exists ("/etc/ssl/ca-bundle.pem") then
+         --  openSUSE
+         return "/etc/ssl/ca-bundle.pem";
+      else
+         return "";
+      end if;
+   end Find_CA_Bundle;
 
    function Create
      (Token      : String;
@@ -51,4 +76,8 @@ package body Adsa.REST is
          end if;
       end;
    end Create_Message;
+
+begin
+   AWS.Net.SSL.Initialize_Default_Config
+     (Client_Certificate => "", Trusted_CA_Filename => Find_CA_Bundle);
 end Adsa.REST;

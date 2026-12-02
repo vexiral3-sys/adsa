@@ -1,5 +1,5 @@
 private with Ada.Strings.Unbounded;
-private with Adsa.Types; use Adsa.Types;
+with Adsa.Types; use Adsa.Types;
 with Adsa_Config;
 
 package Adsa.REST is
